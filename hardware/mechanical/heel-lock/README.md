@@ -94,6 +94,9 @@ Massa maciça em ABS (1,04 g/cm³): ~101 g no conjunto; com preenchimento menor.
 
 ## Pontos em aberto (decidir antes do CAD de produção)
 
+- **Fixação (decidido 21/12/2026): parafusar na prancha**, não prender pelo
+  binding. Falta definir o padrão de furos (medidas da prancha) e o modelo de
+  parafuso; ver restrições de espessura e curva abaixo.
 - Cremalheira na **palmilha** sobre a base do binding, ou peça que substitui
   a base?
 - O prendedor fica **no pé** (sai junto) ou **no skate** (posiciona o dente e
