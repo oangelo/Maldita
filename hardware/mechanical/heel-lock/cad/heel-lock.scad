@@ -55,25 +55,32 @@ module palmilha() {
   z_rack = PLATE_T - R_H;
   y0 = Y_RACK0 - RIB_BOT / 2;
   y1 = Y_RACK0 + (N_RIBS - 1) * P + RIB_BOT / 2;
-  difference() {
+  // o contorno da palmilha é um círculo no talão; a faixa e a primeira
+  // nervura encostam em y=0, então tudo é recortado pelo contorno.
+  intersection() {
+    union() {
+      difference() {
+        linear_extrude(PLATE_T) contorno_palmilha();
+        // faixa rebaixada: piso em z_rack; a faixa é preenchida pelas nervuras
+        // exceto nos vãos entre elas
+        translate([-W_RACK / 2, y0, z_rack])
+          cube([W_RACK, y1 - y0, R_H + 0.5]);
+      }
+      // nervuras: topo em z = PLATE_T (mesma altura da superfície da palmilha)
+      for (i = [0 : N_RIBS - 1]) {
+        y = Y_RACK0 + i * P;
+        extrudar_em_x(W_RACK)
+          polygon([
+            [y - RIB_BOT / 2, z_rack - 0.5],
+            [y + RIB_BOT / 2, z_rack - 0.5],
+            [y + RIB_BOT / 2, z_rack],
+            [y + RIB_TOP / 2, PLATE_T],
+            [y - RIB_TOP / 2, PLATE_T],
+            [y - RIB_BOT / 2, z_rack]
+          ]);
+      }
+    }
     linear_extrude(PLATE_T) contorno_palmilha();
-    // faixa rebaixada: piso em z_rack; a faixa é preenchida pelas nervuras
-    // exceto nos vãos entre elas
-    translate([-W_RACK / 2, y0, z_rack])
-      cube([W_RACK, y1 - y0, R_H + 0.5]);
-  }
-  // nervuras: topo em z = PLATE_T (mesma altura da superfície da palmilha)
-  for (i = [0 : N_RIBS - 1]) {
-    y = Y_RACK0 + i * P;
-    extrudar_em_x(W_RACK)
-      polygon([
-        [y - RIB_BOT / 2, z_rack - 0.5],
-        [y + RIB_BOT / 2, z_rack - 0.5],
-        [y + RIB_BOT / 2, z_rack],
-        [y + RIB_TOP / 2, PLATE_T],
-        [y - RIB_TOP / 2, PLATE_T],
-        [y - RIB_BOT / 2, z_rack]
-      ]);
   }
 }
 

@@ -36,7 +36,10 @@ Arquivos em `cad/`:
 - `heel-lock.scad` — paramétrico; medidas no topo do arquivo
 - `palmilha-42.stl` — palmilha com a cremalheira rebaixada
 - `prendedor-42.stl` — concha (parede em arco) + dente
-- `montado-iso.png`, `montado-topo.png` — montagem nominal
+- `montado-iso.png` — vista isométrica
+- `montado-topo.png` — vista de topo (calcanhar à direita)
+- `montado-lado-direito.png`, `montado-lado-esquerdo.png` — vistas laterais
+- `montado-traseira.png` — vista de trás
 - `explodido.png` — concha levantada mostrando a cremalheira
 
 Decisões de forma desta versão:
@@ -64,11 +67,11 @@ Dimensões adotadas para pé 42 (comprimento do pé assumido 265 mm):
 
 Conferências medidas no STL (21/12/2026):
 
-- `palmilha-42.stl`: bbox 104,0 × 279,8 × 4,0 mm, volume 95,97 cm³, uma casca,
+- `palmilha-42.stl`: bbox 104,0 × 279,8 × 4,0 mm, volume 95,95 cm³, uma casca,
   watertight;
 - `prendedor-42.stl`: bbox 78,0 × 48,8 × 35,5 mm (x ±39, y 5,2..54,0, z 2,5..38),
   volume 18,53 cm³, uma casca, watertight;
-- montado nominal: volume 114,50 cm³ = soma das peças (sem interseção);
+- montado nominal: volume 114,48 cm³ = soma das peças (sem interseção);
 - raios verticais no montado: topo da palmilha e das nervuras em z = 4,0 mm,
   vãos da cremalheira em z = 2,5 mm, topo da concha em z = 38,0 mm.
 
