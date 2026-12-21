@@ -1,6 +1,6 @@
 # Prendedor de calcanhar com cremalheira (heel lock)
 
-Ideia em exploração — 21/12/2026. A v0 do CAD usa **medidas típicas de pé 42**
+Ideia em exploração — 21/12/2026. O CAD usa **medidas típicas de pé 42**
 (provisórias) para estudar a forma; nada aqui está validado em impressão ou campo.
 
 ## Problema
@@ -25,39 +25,54 @@ lateral e a main strap empurra o pé para baixo.
 - O engate dente × cremalheira é autotravante com o peso do piloto em cima
   (ângulo do dente ~60–75°).
 - O conjunto aguenta o esforço de recuo com a main strap apertada.
+- O vão de 1,5 mm entre nervuras sob o calcanhar não incomoda com o calçado.
 - O prendedor pode ser peça única impressa em TPU/ABS, preso por baixo do
   heel strap ou fixado na palmilha.
 
-## CAD inicial — v0 (medidas típicas de pé 42, provisórias)
+## CAD — v1 (medidas típicas de pé 42, provisórias)
 
 Arquivos em `cad/`:
 
 - `heel-lock.scad` — paramétrico; medidas no topo do arquivo
-- `palmilha-42.stl` — palmilha com cremalheira (peça de baixo)
-- `prendedor-42.stl` — concha + lingueta + dente (peça de cima)
-- `montado-iso.png`, `montado-topo.png` — montagem nominal (calcanhar embaixo)
+- `palmilha-42.stl` — palmilha com a cremalheira rebaixada
+- `prendedor-42.stl` — concha (parede em arco) + dente
+- `montado-iso.png`, `montado-topo.png` — montagem nominal
+- `explodido.png` — concha levantada mostrando a cremalheira
+
+Decisões de forma desta versão:
+
+- A cremalheira fica **numa faixa central rebaixada** na parte traseira; o topo
+  das nervuras está em **z = 4,0**, a mesma altura da superfície da palmilha.
+  O que desce é o vão entre nervuras (piso em z = 2,5).
+- O prendedor **não tem piso/lingueta** sob o pé: é só a concha + o dente. A
+  concha assenta em cima da palmilha (base em z = 4,0, nivelada com a
+  superfície) e o dente desce no vão da cremalheira.
+- A concha fica **dentro do contorno da palmilha**: na posição nominal a
+  traseira externa fica em y = 5 mm (5 mm de aba de palmilha atrás dela) e
+  nunca passa de y = 0 no curso de ajuste.
 
 Dimensões adotadas para pé 42 (comprimento do pé assumido 265 mm):
 
 | Item | Valor |
 |---|---|
-| Palmilha | 280 × 104 mm, 3,0 mm de espessura; talão 88 mm de largura |
-| Cremalheira | 14 nervuras, passo 8 mm, altura 2,0 mm, largura 24 mm; topo 2,4 mm e base 6,0 mm; y = 26..130 |
-| Concha | raio interno 38 mm (largura interna 76 mm), parede 4,0 mm, altura 34 mm acima do piso; piso 3,0 mm |
-| Posição nominal | centro da concha em y = 50 mm; parede interna traseira em y = 12 mm; ponta do pé em y = 277 mm |
-| Dente | complementar ao vão entre nervuras, folga 0,3 mm por lado; centro em y = 94 mm (yc + 44) |
-| Ajuste | passo de 8 mm (CUP_Y = 42 / 50 / 58 → faixa de 16 mm, aproximadamente tamanhos 40–42) |
+| Palmilha | 280 × 104 mm, 4,0 mm de espessura; talão 90 mm de largura |
+| Cremalheira | faixa central de 24 mm de largura; 4 nervuras em y = 3, 11, 19, 27 mm; passo 8 mm; topo em z = 4,0 (3,0 mm de largura); base em z = 2,5 (6,0 mm); vãos (vales) em y = 7, 15, 23 mm |
+| Concha | raio interno 35 mm (largura interna 70 mm), parede 4,0 mm (raio externo 39), altura 34 mm acima da superfície (topo em z = 38) |
+| Posição nominal | centro em y = 44 mm; parede interna traseira em y = 9 mm; ponta do pé em y = 274 mm (6 mm até a ponta da palmilha) |
+| Dente | sob a parede traseira, centro em y = yc − 37; largura em X 23,4 mm; trapézio 3,6 mm no topo (z = 4,0) × 1,2 mm na ponta (z = 2,5); folga 0,7 mm por lado no topo e 0,4 mm na ponta |
+| Ajuste | passo de 8 mm: yc = 44 / 52 / 60 → dente em y = 7 / 15 / 23; 16 mm de curso para pé menor |
 
 Conferências medidas no STL (21/12/2026):
 
-- `palmilha-42.stl`: bbox 104,0 × 279,6 × 5,0 mm, volume 74,50 cm³, uma casca,
+- `palmilha-42.stl`: bbox 104,0 × 279,8 × 4,0 mm, volume 95,97 cm³, uma casca,
   watertight;
-- `prendedor-42.stl`: bbox 84,0 × 97,8 × 39,0 mm (z = 3..42), volume 37,74 cm³,
-  uma casca, watertight;
-- montado nominal: volume 112,24 cm³ (soma das peças, sem interseção — o dente
-  encosta na base das nervuras com 0,3 mm de folga lateral por lado).
+- `prendedor-42.stl`: bbox 78,0 × 48,8 × 35,5 mm (x ±39, y 5,2..54,0, z 2,5..38),
+  volume 18,53 cm³, uma casca, watertight;
+- montado nominal: volume 114,50 cm³ = soma das peças (sem interseção);
+- raios verticais no montado: topo da palmilha e das nervuras em z = 4,0 mm,
+  vãos da cremalheira em z = 2,5 mm, topo da concha em z = 38,0 mm.
 
-Massa maciça em ABS (1,04 g/cm³): ~117 g no conjunto; com preenchimento menor.
+Massa maciça em ABS (1,04 g/cm³): ~119 g no conjunto; com preenchimento menor.
 
 ## Pontos em aberto (decidir antes do CAD de produção)
 
@@ -68,18 +83,19 @@ Massa maciça em ABS (1,04 g/cm³): ~117 g no conjunto; com preenchimento menor.
 - Onde exatamente escorrega: binding dianteiro, traseiro ou os dois?
 - Calçado usado: número 42; forma do salto (reto ou com salto), altura do
   calcanhar, espessura da sola.
+- O vão entre nervuras sob o calcanhar precisa de preenchimento/cobertura?
 
 ## Medidas a tomar (com o calçado)
 
 - Comprimento do pé (calcanhar → dedão) e largura do calcanhar.
 - Distância disponível atrás do calcanhar dentro do binding.
 - Espessura da sola e geometria do salto.
-- Curso útil da cremalheira (estimado ~80–120 mm).
+- Curso útil da cremalheira.
 
 ## Estrutura
 
 ```
 heel-lock/
 ├── README.md   # esta nota
-└── cad/        # OpenSCAD, STLs da v0 e renders
+└── cad/        # OpenSCAD, STLs da v1 e renders
 ```
